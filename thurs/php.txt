@@ -1,0 +1,18 @@
+<?php
+$con=mysqli_connect("localhost","root","","");
+if(!$con)
+    {
+die("not connected".mysqli_connect_error());
+}
+else{
+   echo "conecte sacsessfuly";
+}
+$q="create database babu";
+if(mysqli_query($con,$q)){
+  echo"database created successfuly";
+}
+else{
+    echo"databese does no create".mysqli_error($con);
+}
+mysqli_close($con);
+?>
