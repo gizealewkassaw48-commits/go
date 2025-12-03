@@ -1,0 +1,42 @@
+<?php
+include("db.php");
+
+// Connect once
+$con = mysqli_connect("localhost:3306", "root", "", "farm");
+if (!$con) {
+    die("Not connected: " . mysqli_connect_error());
+}
+
+// ---------------- INSERT ----------------
+if (isset($_POST['lns'])) {
+    if (isset($_POST['users']) && isset($_POST['id'])) {
+        $u  = $_POST['users'];
+        $id = $_POST['id'];
+
+        $insert = "INSERT INTO account (username, id) VALUES ('$u', '$id')";
+        if (mysqli_query($con, $insert)) {
+            echo "Data inserted successfully!";
+        } else {
+            echo "Insert error: " . mysqli_error($con);
+        }
+    } else {
+        echo "Insert form missing fields.";
+    }
+}
+
+// ---------------- UPDATE ----------------
+if (isset($_POST['update'])) {
+    if (isset($_POST['id']) && isset($_POST['username'])) {
+        $id       = $_POST['id'];
+        $username = $_POST['username'];
+
+        $update = "UPDATE account SET username='$username' WHERE id='$id'";
+        if (mysqli_query($con, $update)) {
+            echo "Username updated successfully!";
+        } else {
+            echo "Update error: " . mysqli_error($con);
+        }
+    } else {
+        echo "Update form missing fields.";
+    }
+}
