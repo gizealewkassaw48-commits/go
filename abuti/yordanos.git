@@ -1,0 +1,103 @@
+Good question 👍
+You are asking why assertTrue and assertEquals are shown in red (error) in Eclipse.
+
+This happens for very common reasons. Let me explain clearly.
+
+1️⃣ JUnit Library Is Missing (MAIN REASON)
+
+assertTrue and assertEquals belong to JUnit, not Java.
+
+If JUnit is not added to your project, Eclipse shows them in red line ❌.
+
+✅ Solution (Eclipse)
+
+Right-click your project
+
+Build Path → Add Libraries
+
+Select JUnit
+
+Choose JUnit 4
+
+Click Finish
+
+✔ Red line will disappear.
+
+2️⃣ Static Import Is Missing
+
+You must import assertions like this:
+
+import static org.junit.Assert.*;
+
+
+Without this, Eclipse does not recognize:
+
+assertTrue
+
+assertEquals
+
+✅ Check
+
+At the top of your file, make sure this line exists.
+
+3️⃣ Wrong JUnit Version (JUnit 5 vs JUnit 4)
+
+Your code uses JUnit 4 syntax.
+
+If your project has JUnit 5 only, these errors appear.
+
+✔ Fix Option A (Use JUnit 4)
+
+Add JUnit 4 as explained above
+
+✔ Fix Option B (JUnit 5 syntax)
+
+Use:
+
+import static org.junit.jupiter.api.Assertions.*;
+
+
+And change annotations:
+
+import org.junit.jupiter.api.Test;
+
+4️⃣ Method Name Typo (Sometimes)
+
+Make sure you typed exactly:
+
+assertTrue(condition);
+assertEquals(expected, actual);
+
+
+❌ Wrong:
+
+assert true
+assert equal
+
+✅ Correct Minimal Example (No Red Line)
+import static org.junit.Assert.*;
+import org.junit.Test;
+
+public class TestExample {
+
+    @Test
+    public void testAssert() {
+        assertTrue(true);
+        assertEquals(5, 2 + 3);
+    }
+}
+
+🧠 Summary (Exam Point)
+Problem	Fix
+Red underline on assert	Add JUnit library
+assert not recognized	Add static import
+Using wrong JUnit	Match version
+Typing mistake	Use correct method
+
+If you want, tell me:
+
+Which Eclipse version
+
+JUnit 4 or 5
+
+I’ll give you the exact setup steps for your system.
